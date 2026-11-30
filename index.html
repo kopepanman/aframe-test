@@ -142,8 +142,8 @@ let currentActiveId = null;
 let currentDistanceMeters = null;
 
 // 距離に応じたサイズ変化の設定
-const DISTANCE_FULL_SIZE = 100; // 100m以上では基準サイズ
-const MIN_DISTANCE_SCALE = 0.35; // 最接近時の最小倍率
+const DISTANCE_FULL_SIZE = 100; // 100mで基準サイズ
+const MIN_DISTANCE_SCALE = 0.05; // 近距離でも最低5%まで縮小
 
 // =====================================
 // エラー表示
@@ -260,11 +260,14 @@ function applyDistanceScale(spotId, distance) {
     const baseScale = baseScales.get(spotId);
     if (!Number.isFinite(baseScale)) return;
 
+    // 遠くでは基準サイズ、近づくほど距離に比例して縮小する。
+    // 透視投影で近距離のモデルだけが画面を埋めるのを抑える。
     let distanceFactor = 1;
     if (Number.isFinite(distance)) {
-        const progress = Math.min(Math.max(distance / DISTANCE_FULL_SIZE, 0), 1);
-        distanceFactor = MIN_DISTANCE_SCALE +
-            (1 - MIN_DISTANCE_SCALE) * progress;
+        distanceFactor = Math.min(
+            1,
+            Math.max(MIN_DISTANCE_SCALE, distance / DISTANCE_FULL_SIZE)
+        );
     }
 
     const entity = document.getElementById(`model-${spotId}`);
@@ -478,7 +481,7 @@ ${active}
 
 自動サイズ調整
 基準高さ:${nearest ? nearest.targetHeight + "m" : "-"}
-距離による倍率:${nearestDistance <= DISTANCE_FULL_SIZE ? (MIN_DISTANCE_SCALE + (1 - MIN_DISTANCE_SCALE) * Math.max(0, nearestDistance / DISTANCE_FULL_SIZE)).toFixed(2) : "1.00"}
+距離による倍率:${Math.min(1, Math.max(MIN_DISTANCE_SCALE, nearestDistance / DISTANCE_FULL_SIZE)).toFixed(2)}
 表示高さオフセット:10m`;
 
         },
