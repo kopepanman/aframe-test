@@ -1,471 +1,196 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-
 <title>観光AR | しばコレ</title>
-
 <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
 <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
-
 <style>
-html,body{
-    margin:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-}
-
-#debug{
-    position:fixed;
-    top:10px;
-    left:10px;
-    right:10px;
-    z-index:9999;
-    padding:10px;
-    border-radius:8px;
-    background:rgba(0,0,0,.72);
-    color:#0f0;
-    font-size:13px;
-    line-height:1.45;
-    white-space:pre-line;
-    pointer-events:none;
-}
-
-#back{
-    position:fixed;
-    right:10px;
-    bottom:12px;
-    z-index:9999;
-}
-
-#back button{
-    border:none;
-    border-radius:10px;
-    padding:11px 15px;
-    background:#1976d2;
-    color:#fff;
-    font-size:14px;
-    font-weight:bold;
-}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+#debug{position:fixed;top:10px;left:10px;right:10px;z-index:9999;padding:10px;border-radius:8px;background:rgba(0,0,0,.72);color:#0f0;font-size:13px;line-height:1.45;white-space:pre-line;pointer-events:none}
+#back{position:fixed;right:10px;bottom:12px;z-index:9999}
+#back button{border:none;border-radius:10px;padding:11px 15px;background:#1976d2;color:#fff;font-size:14px;font-weight:bold}
 </style>
-
 <link rel="stylesheet" href="ar-ui.css">
 </head>
-
 <body>
-
 <div id="debug">GPS監視を準備中...</div>
-
-<div id="back">
-    <button onclick="location.href='index.html'">← ホーム</button>
-</div>
-
-<a-scene
-    id="scene"
-    vr-mode-ui="enabled:false"
-    embedded
-    renderer="antialias:true;colorManagement:true;logarithmicDepthBuffer:true"
-    arjs="sourceType:webcam;gpsMinDistance:5;gpsTimeInterval:1000;debugUIEnabled:false;"
->
-
-<a-camera
-    gps-camera
-    rotation-reader
-    camera="far:500;near:0.5">
-</a-camera>
-
+<div id="back"><button onclick="location.href='index.html'">← ホーム</button></div>
+<a-scene id="scene" vr-mode-ui="enabled:false" embedded renderer="antialias:true;colorManagement:true;logarithmicDepthBuffer:true" arjs="sourceType:webcam;gpsMinDistance:5;gpsTimeInterval:1000;debugUIEnabled:false;">
+<a-camera gps-camera rotation-reader camera="far:500;near:0.5"></a-camera>
 <a-entity id="model-castle" gps-entity-place="latitude:37.954824724542696;longitude:139.326001834219947;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-zousyunkaku" gps-entity-place="latitude:37.94389807273562;longitude:139.3317142467578;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-sl" gps-entity-place="latitude:37.94367248807764;longitude:139.3323475293261;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-oumon" gps-entity-place="latitude:37.94436989072327;longitude:139.33066511399528;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-station" gps-entity-place="latitude:37.94413;longitude:139.33510;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-menchi" gps-entity-place="latitude:37.93682;longitude:139.34488;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-hellotore" gps-entity-place="latitude:37.955482;longitude:139.338409;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-ayamenoyu" gps-entity-place="latitude:37.953545;longitude:139.354947;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-ikunesu" gps-entity-place="latitude:37.944357;longitude:139.333388;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-culture-center" gps-entity-place="latitude:37.950246;longitude:139.338618;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-parlor-yaoya" gps-entity-place="latitude:37.958090796262155;longitude:139.34239931165678;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-bontakeda" gps-entity-place="latitude:37.94039;longitude:139.33600;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-ino" gps-entity-place="latitude:37.96236411397717;longitude:139.33428189358867;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-yasuke" gps-entity-place="latitude:37.93774827263629;longitude:139.33615892651278;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-kamajo" gps-entity-place="latitude:37.9504968436357;longitude:139.339474708348;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-kikusui" gps-entity-place="latitude:37.960376479226;longitude:139.35429135822383;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-ijimino" gps-entity-place="latitude:37.939869;longitude:139.356680;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-fukiyakoji" gps-entity-place="latitude:37.951780;longitude:139.327276;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-suwa" gps-entity-place="latitude:37.944214;longitude:139.332004;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-rengaya" gps-entity-place="latitude:37.9490054;longitude:139.3244045;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 <a-entity id="model-history-library" gps-entity-place="latitude:37.951279909157336;longitude:139.32774756292181;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-
 </a-scene>
-
 <script src="collection-data.js"></script>
 <script src="collection-tracker.js"></script>
-
 <script>
-
 const debug = document.getElementById("debug");
-
-// =====================================
-// 基本設定
-// =====================================
-
 const ACTIVE_RADIUS = 300;
-
-// モデルごとの目標高さ（m）は spots の targetHeight で指定
-
 const states = new Map();
 const baseScales = new Map();
 let currentActiveId = null;
 let currentDistanceMeters = null;
 
-// 距離に応じたサイズ変化の設定
-const DISTANCE_FULL_SIZE = 100; // 100mで基準サイズ
-const MIN_DISTANCE_SCALE = 0.05; // 近距離でも最低5%まで縮小
-
-// =====================================
-// エラー表示
-// =====================================
-
+// 距離ごとの倍率：300m=100%、200m=80%、100m=60%、50m=40%
+// 50m未満は40%、300m以上は100%。間は直線補間。
+function getDistanceFactor(distance) {
+    if (!Number.isFinite(distance)) return 1;
+    if (distance <= 50) return 0.40;
+    if (distance <= 100) return 0.40 + (distance - 50) / 50 * 0.20;
+    if (distance <= 200) return 0.60 + (distance - 100) / 100 * 0.20;
+    if (distance <= 300) return 0.80 + (distance - 200) / 100 * 0.20;
+    return 1.00;
+}
 window.addEventListener("error", function(e) {
-    debug.textContent =
-        "JavaScriptエラー\n" +
-        e.message +
-        "\n行番号:" + e.lineno;
+    debug.textContent = "JavaScriptエラー\n" + e.message + "\n行番号:" + e.lineno;
 });
-
 window.addEventListener("unhandledrejection", function(e) {
-    debug.textContent =
-        "処理エラー\n" + e.reason;
+    debug.textContent = "処理エラー\n" + e.reason;
 });
-
-// =====================================
-// モデル一覧
-// =====================================
-
 const spots = [
-
 {id:"castle",name:"新発田城",lat:37.954824724542696,lng:139.326001834219947,model:"shibata_jyo.glb",targetHeight:6},
-
 {id:"zousyunkaku",name:"蔵春閣",lat:37.94389807273562,lng:139.3317142467578,model:"Zousyunkaku.glb",targetHeight:6},
-
 {id:"sl",name:"東公園のSL",lat:37.94367248807764,lng:139.3323475293261,model:"SL.glb",targetHeight:4.5},
-
 {id:"oumon",name:"王紋酒造",lat:37.94436989072327,lng:139.33066511399528,model:"Oumon.glb",targetHeight:6},
-
 {id:"station",name:"新発田駅",lat:37.94413,lng:139.33510,model:"shibata_station.glb",targetHeight:7},
-
 {id:"menchi",name:"五十公野メンチカツや",lat:37.93682,lng:139.34488,model:"Menchikatsu.glb",targetHeight:4.5},
-
 {id:"hellotore",name:"新潟職業能力開発短期大学校",lat:37.955482,lng:139.338409,model:"hellotore_kun.glb",targetHeight:6},
-
 {id:"ayamenoyu",name:"あやめの湯",lat:37.953545,lng:139.354947,model:"ayamenoyu.glb",targetHeight:6},
-
 {id:"ikunesu",name:"イクネスしばた",lat:37.944357,lng:139.333388,model:"ikunesu_shibata_building.glb",targetHeight:6},
-
 {id:"culture-center",name:"カルチャーセンター",lat:37.950246,lng:139.338618,model:"culture_center.glb",targetHeight:6},
-
 {id:"parlor-yaoya",name:"パーラーやお家",lat:37.958090796262155,lng:139.34239931165678,model:"parlor_yaoya.glb",targetHeight:6},
-
 {id:"bontakeda",name:"ボン・タケダ",lat:37.94039,lng:139.33600,model:"bontakeda_shibata.glb",targetHeight:6},
-
 {id:"ino",name:"文化洋食ino",lat:37.96236411397717,lng:139.33428189358867,model:"ino.glb",targetHeight:6},
-
 {id:"yasuke",name:"やすけカレー",lat:37.93774827263629,lng:139.33615892651278,model:"yasuke.glb",targetHeight:6},
-
 {id:"kamajo",name:"レストラン蒲城",lat:37.9504968436357,lng:139.339474708348,model:"restaurant_kamajo.glb",targetHeight:6},
-
 {id:"kikusui",name:"菊水",lat:37.960376479226,lng:139.35429135822383,model:"kikusui_funaguchi_final.glb",targetHeight:6},
-
 {id:"ijimino",name:"五十公野公園",lat:37.939869,lng:139.356680,model:"ijimino_park.glb",targetHeight:4.5},
-
 {id:"fukiyakoji",name:"蕗谷虹児記念館",lat:37.951780,lng:139.327276,model:"fukiyakoji.glb",targetHeight:6},
-
 {id:"suwa",name:"諏訪神社",lat:37.944214,lng:139.332004,model:"shibata_suwa_shrine_gate.glb",targetHeight:4.5},
-
 {id:"rengaya",name:"コーヒーマリーナ煉瓦屋",lat:37.9490054,lng:139.3244045,model:"rengaya.glb",targetHeight:6},
-
 {id:"history-library",name:"新発田歴史図書館",lat:37.951279909157336,lng:139.32774756292181,model:"history_library.glb",targetHeight:6}
-
 ];
-
-// =====================================
-// 自動サイズ調整
-// =====================================
-
 function autoScaleModel(entity, modelObject, spot) {
-
     if (!modelObject) {
         states.set(spot.id, "サイズ取得失敗");
         return;
     }
-
     entity.object3D.updateMatrixWorld(true);
     modelObject.updateMatrixWorld(true);
-
     const box = new THREE.Box3().setFromObject(modelObject);
     const size = new THREE.Vector3();
     box.getSize(size);
-
-    // モデルの高さ（Y方向）を指定された高さに合わせる
     const originalHeight = size.y;
     const targetHeight = spot.targetHeight || 4.5;
-
     if (!Number.isFinite(originalHeight) || originalHeight < 0.0001) {
         states.set(spot.id, "サイズ取得失敗");
         console.warn(spot.name + ": 高さを取得できません");
         return;
     }
-
     const baseScale = targetHeight / originalHeight;
     baseScales.set(spot.id, baseScale);
-
-    // 現在のGPS距離を反映した倍率を適用
     applyDistanceScale(spot.id, currentDistanceMeters);
-
     states.set(spot.id, `読込成功（基準高さ${targetHeight}m）`);
-
-    console.log(
-        spot.name,
-        "元のサイズ:", size.x.toFixed(2), size.y.toFixed(2), size.z.toFixed(2),
-        "基準高さ:", targetHeight + "m",
-        "基準倍率:", baseScale.toFixed(4)
-    );
+    console.log(spot.name, "元のサイズ:", size.x.toFixed(2), size.y.toFixed(2), size.z.toFixed(2),
+        "基準高さ:", targetHeight + "m", "基準倍率:", baseScale.toFixed(4));
 }
-
-// 近づくほど小さく、離れるほど基準サイズに戻す
 function applyDistanceScale(spotId, distance) {
     const baseScale = baseScales.get(spotId);
     if (!Number.isFinite(baseScale)) return;
-
-    // 遠くでは基準サイズ、近づくほど距離に比例して縮小する。
-    // 透視投影で近距離のモデルだけが画面を埋めるのを抑える。
-    let distanceFactor = 1;
-    if (Number.isFinite(distance)) {
-        distanceFactor = Math.min(
-            1,
-            Math.max(MIN_DISTANCE_SCALE, distance / DISTANCE_FULL_SIZE)
-        );
-    }
-
     const entity = document.getElementById(`model-${spotId}`);
     if (!entity) return;
-
-    const finalScale = baseScale * distanceFactor;
+    const finalScale = baseScale * getDistanceFactor(distance);
     entity.object3D.scale.set(finalScale, finalScale, finalScale);
     entity.object3D.updateMatrixWorld(true);
 }
-
-// =====================================
-// モデル読み込みイベント
-// =====================================
-
 spots.forEach(spot => {
-
-    const entity =
-        document.getElementById(`model-${spot.id}`);
-
+    const entity = document.getElementById(`model-${spot.id}`);
     states.set(spot.id, "待機中");
-
     entity.addEventListener("model-loaded", event => {
-
-        const modelObject =
-            event.detail.model ||
-            entity.getObject3D("mesh");
-
-        autoScaleModel(
-            entity,
-            modelObject,
-            spot
-        );
-
+        const modelObject = event.detail.model || entity.getObject3D("mesh");
+        autoScaleModel(entity, modelObject, spot);
     });
-
     entity.addEventListener("model-error", event => {
-
         states.set(spot.id, "読込失敗");
-
-        console.error(
-            spot.name,
-            event.detail
-        );
-
+        console.error(spot.name, event.detail);
     });
-
 });
-
-// =====================================
-// GPS距離計算
-// =====================================
-
-function rad(v) {
-    return v * Math.PI / 180;
-}
-
+function rad(v) { return v * Math.PI / 180; }
 function distanceMeters(lat1, lng1, lat2, lng2) {
-
     const R = 6371000;
-
     const dLat = rad(lat2 - lat1);
     const dLng = rad(lng2 - lng1);
-
-    const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(rad(lat1)) *
-        Math.cos(rad(lat2)) *
-        Math.sin(dLng / 2) ** 2;
-
-    return R * 2 *
-        Math.atan2(
-            Math.sqrt(a),
-            Math.sqrt(1 - a)
-        );
+    const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
-
-// =====================================
-// 最寄りモデルだけ表示
-// =====================================
-
 function showOnlyNearestModel(nearest, nearestDistance) {
-
-    const activeId =
-        nearestDistance <= ACTIVE_RADIUS
-        ? nearest.id
-        : null;
-
+    const activeId = nearestDistance <= ACTIVE_RADIUS ? nearest.id : null;
     spots.forEach(spot => {
-
-        const entity =
-            document.getElementById(`model-${spot.id}`);
-
-        const isActive =
-            spot.id === activeId;
-
+        const entity = document.getElementById(`model-${spot.id}`);
+        const isActive = spot.id === activeId;
         entity.setAttribute("visible", isActive);
-
         if (isActive && !entity.hasAttribute("gltf-model")) {
-
-            // 読み込み前に倍率を初期化
             entity.object3D.scale.set(1, 1, 1);
-
             states.set(spot.id, "読み込み中");
-
-            entity.setAttribute(
-                "gltf-model",
-                spot.model
-            );
-
-        } else if (
-            !isActive &&
-            entity.hasAttribute("gltf-model")
-        ) {
-
-            // モデルを削除
+            entity.setAttribute("gltf-model", spot.model);
+        } else if (!isActive && entity.hasAttribute("gltf-model")) {
             entity.removeAttribute("gltf-model");
-
             entity.removeObject3D("mesh");
             baseScales.delete(spot.id);
-
             entity.object3D.scale.set(1, 1, 1);
-
             states.set(spot.id, "待機中");
         }
-
     });
-
     currentActiveId = activeId;
-
     return activeId;
 }
-
-// =====================================
-// GPS取得
-// =====================================
-
 if (!navigator.geolocation) {
-
-    debug.textContent =
-        "このブラウザはGPSに対応していません";
-
+    debug.textContent = "このブラウザはGPSに対応していません";
 } else if (!window.isSecureContext) {
-
-    debug.textContent =
-        "HTTPSでアクセスしてください";
-
+    debug.textContent = "HTTPSでアクセスしてください";
 } else {
-
-    debug.textContent =
-        "GPS監視を開始しました。\n位置情報を取得中...";
-
+    debug.textContent = "GPS監視を開始しました。\n位置情報を取得中...";
     navigator.geolocation.watchPosition(
-
         p => {
-
             const lat = p.coords.latitude;
             const lng = p.coords.longitude;
             const accuracy = p.coords.accuracy;
-
             let nearest = null;
             let nearestDistance = Infinity;
-
-            // 最寄り地点を検索
             spots.forEach(spot => {
-
-                const d = distanceMeters(
-                    lat,
-                    lng,
-                    spot.lat,
-                    spot.lng
-                );
-
+                const d = distanceMeters(lat, lng, spot.lat, spot.lng);
                 if (d < nearestDistance) {
-
                     nearestDistance = d;
                     nearest = spot;
-
                 }
-
             });
-
-            // 最寄りモデルだけ表示
-            const activeId =
-                showOnlyNearestModel(
-                    nearest,
-                    nearestDistance
-                );
-
+            const activeId = showOnlyNearestModel(nearest, nearestDistance);
             currentDistanceMeters = nearestDistance;
-            if (activeId) {
-                applyDistanceScale(activeId, nearestDistance);
-            }
-
-            const active =
-                activeId
+            if (activeId) applyDistanceScale(activeId, nearestDistance);
+            const active = activeId
                 ? `${nearest.name} : ${states.get(activeId) || "準備中"}`
                 : "300m圏外";
-
             debug.textContent =
 `現在位置
 緯度:${lat.toFixed(8)}
@@ -481,43 +206,22 @@ ${active}
 
 自動サイズ調整
 基準高さ:${nearest ? nearest.targetHeight + "m" : "-"}
-距離による倍率:${Math.min(1, Math.max(MIN_DISTANCE_SCALE, nearestDistance / DISTANCE_FULL_SIZE)).toFixed(2)}
+距離による倍率:${Math.round(getDistanceFactor(nearestDistance) * 100)}%
 表示高さオフセット:10m`;
-
         },
-
         e => {
-
             const errors = {
-
                 1: "位置情報の使用が拒否されています",
-
                 2: "現在位置を取得できません",
-
                 3: "GPS取得がタイムアウトしました"
-
             };
-
-            debug.textContent =
-                "GPS取得エラー\n" +
-                (errors[e.code] || e.message) +
-                "\nエラーコード:" + e.code;
-
+            debug.textContent = "GPS取得エラー\n" +
+                (errors[e.code] || e.message) + "\nエラーコード:" + e.code;
         },
-
-        {
-            enableHighAccuracy: true,
-            maximumAge: 0,
-            timeout: 30000
-        }
-
+        {enableHighAccuracy:true, maximumAge:0, timeout:30000}
     );
-
 }
-
 </script>
-
 <script src="ar-ui.js"></script>
-
 </body>
 </html>
