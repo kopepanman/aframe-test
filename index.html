@@ -25,7 +25,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden}
 <a-entity id="model-oumon" gps-entity-place="latitude:37.94436989072327;longitude:139.33066511399528;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
 <a-entity id="model-station" gps-entity-place="latitude:37.94413;longitude:139.33510;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
 <a-entity id="model-menchi" gps-entity-place="latitude:37.93682;longitude:139.34488;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
-<a-entity id="model-hellotore" gps-entity-place="lat:37.9561972962789;lng:139.33573756357268;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+<a-entity id="model-hellotore" gps-entity-place="latitude:37.956180665279945;longitude:139.3357215238881;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
 <a-entity id="model-ayamenoyu" gps-entity-place="latitude:37.953545;longitude:139.354947;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
 <a-entity id="model-ikunesu" gps-entity-place="latitude:37.944357;longitude:139.333388;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
 <a-entity id="model-culture-center" gps-entity-place="latitude:37.950246;longitude:139.338618;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
@@ -74,7 +74,7 @@ const spots = [
 {id:"oumon",name:"王紋酒造",lat:37.94436989072327,lng:139.33066511399528,model:"Oumon.glb",targetHeight:6},
 {id:"station",name:"新発田駅",lat:37.94413,lng:139.33510,model:"shibata_station.glb",targetHeight:7},
 {id:"menchi",name:"五十公野メンチカツや",lat:37.93682,lng:139.34488,model:"Menchikatsu.glb",targetHeight:4.5},
-{id:"hellotore",name:"新潟職業能力開発短期大学校",lat:37.9561972962789,lng:139.33573756357268,model:"hellotore_kun.glb",targetHeight:6},
+{id:"hellotore",name:"新潟職業能力開発短期大学校",lat:37.956180665279945,lng:139.3357215238881,model:"hellotore_kun.glb",targetHeight:6},
 {id:"ayamenoyu",name:"あやめの湯",lat:37.953545,lng:139.354947,model:"ayamenoyu.glb",targetHeight:6},
 {id:"ikunesu",name:"イクネスしばた",lat:37.944357,lng:139.333388,model:"ikunesu_shibata_building.glb",targetHeight:6},
 {id:"culture-center",name:"カルチャーセンター",lat:37.950246,lng:139.338618,model:"culture_center.glb",targetHeight:6},
@@ -119,7 +119,8 @@ function applyDistanceScale(spotId, distance) {
     if (!Number.isFinite(baseScale)) return;
     const entity = document.getElementById(`model-${spotId}`);
     if (!entity) return;
-    const finalScale = baseScale * getDistanceFactor(distance);
+    const MODEL_SIZE_MULTIPLIER = 1.2; // 全モデルを従来より20%大きくする
+    const finalScale = baseScale * getDistanceFactor(distance) * MODEL_SIZE_MULTIPLIER;
     entity.object3D.scale.set(finalScale, finalScale, finalScale);
     entity.object3D.updateMatrixWorld(true);
 }
