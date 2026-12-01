@@ -119,7 +119,7 @@ function applyDistanceScale(spotId, distance) {
     if (!Number.isFinite(baseScale)) return;
     const entity = document.getElementById(`model-${spotId}`);
     if (!entity) return;
-    const MODEL_SIZE_MULTIPLIER = 1.2; // 全モデルを従来より20%大きくする
+    const MODEL_SIZE_MULTIPLIER = 4.8; // 前回の1.2倍設定から、全モデルをさらに4倍にする
     const finalScale = baseScale * getDistanceFactor(distance) * MODEL_SIZE_MULTIPLIER;
     entity.object3D.scale.set(finalScale, finalScale, finalScale);
     entity.object3D.updateMatrixWorld(true);
