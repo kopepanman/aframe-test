@@ -31,6 +31,8 @@ html,body{
     line-height:1.45;
     white-space:pre-line;
     pointer-events:none;
+    max-height:65vh;
+    overflow:auto;
 }
 
 #back{
@@ -66,56 +68,118 @@ html,body{
     id="scene"
     vr-mode-ui="enabled:false"
     embedded
-    renderer="antialias:true;colorManagement:true;logarithmicDepthBuffer:true"
-    arjs="sourceType:webcam;gpsMinDistance:5;gpsTimeInterval:1000;debugUIEnabled:false;">
+    renderer="antialias:true;colorManagement:true;logarithmicDepthBuffer:true">
 
     <a-camera
+        id="ar-camera"
         gps-camera
-        rotation-reader
-        camera="far:500;near:0.5">
+        rotation-reader>
     </a-camera>
 
-    <a-entity id="model-castle" gps-entity-place="latitude:37.954824724542696;longitude:139.326001834219947;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 新発田城 -->
+    <a-entity id="model-castle"
+        gps-entity-place="latitude:37.954824724542696;longitude:139.326001834219947;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-zousyunkaku" gps-entity-place="latitude:37.94389807273562;longitude:139.3317142467578;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 蔵春閣 -->
+    <a-entity id="model-zousyunkaku"
+        gps-entity-place="latitude:37.94389807273562;longitude:139.3317142467578;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-sl" gps-entity-place="latitude:37.94367248807764;longitude:139.3323475293261;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 東公園のSL -->
+    <a-entity id="model-sl"
+        gps-entity-place="latitude:37.94367248807764;longitude:139.3323475293261;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-oumon" gps-entity-place="latitude:37.94436989072327;longitude:139.33066511399528;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 王紋酒造 -->
+    <a-entity id="model-oumon"
+        gps-entity-place="latitude:37.94436989072327;longitude:139.33066511399528;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-station" gps-entity-place="latitude:37.94413;longitude:139.33510;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 新発田駅 -->
+    <a-entity id="model-station"
+        gps-entity-place="latitude:37.94413;longitude:139.33510;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-menchi" gps-entity-place="latitude:37.93682;longitude:139.34488;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 五十公野メンチカツや -->
+    <a-entity id="model-menchi"
+        gps-entity-place="latitude:37.93682;longitude:139.34488;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-hellotore" gps-entity-place="latitude:37.956180665279945;longitude:139.3357215238881;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 新潟職業能力開発短期大学校 -->
+    <a-entity id="model-hellotore"
+        gps-entity-place="latitude:37.956180665279945;longitude:139.3357215238881;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-ayamenoyu" gps-entity-place="latitude:37.953545;longitude:139.354947;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- あやめの湯 -->
+    <a-entity id="model-ayamenoyu"
+        gps-entity-place="latitude:37.953545;longitude:139.354947;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-ikunesu" gps-entity-place="latitude:37.944357;longitude:139.333388;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- イクネスしばた -->
+    <a-entity id="model-ikunesu"
+        gps-entity-place="latitude:37.944357;longitude:139.333388;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-culture-center" gps-entity-place="latitude:37.950246;longitude:139.338618;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- カルチャーセンター -->
+    <a-entity id="model-culture-center"
+        gps-entity-place="latitude:37.950246;longitude:139.338618;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-parlor-yaoya" gps-entity-place="latitude:37.958090796262155;longitude:139.34239931165678;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- パーラーやお家 -->
+    <a-entity id="model-parlor-yaoya"
+        gps-entity-place="latitude:37.958090796262155;longitude:139.34239931165678;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-bontakeda" gps-entity-place="latitude:37.94039;longitude:139.33600;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- ボン・タケダ -->
+    <a-entity id="model-bontakeda"
+        gps-entity-place="latitude:37.94039;longitude:139.33600;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-ino" gps-entity-place="latitude:37.96236411397717;longitude:139.33428189358867;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 文化洋食ino -->
+    <a-entity id="model-ino"
+        gps-entity-place="latitude:37.96236411397717;longitude:139.33428189358867;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-yasuke" gps-entity-place="latitude:37.93774827263629;longitude:139.33615892651278;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- やすけカレー -->
+    <a-entity id="model-yasuke"
+        gps-entity-place="latitude:37.93774827263629;longitude:139.33615892651278;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-kamajo" gps-entity-place="latitude:37.9504968436357;longitude:139.339474708348;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- レストラン蒲城 -->
+    <a-entity id="model-kamajo"
+        gps-entity-place="latitude:37.9504968436357;longitude:139.339474708348;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-kikusui" gps-entity-place="latitude:37.960376479226;longitude:139.35429135822383;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 菊水 -->
+    <a-entity id="model-kikusui"
+        gps-entity-place="latitude:37.960376479226;longitude:139.35429135822383;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-ijimino" gps-entity-place="latitude:37.939869;longitude:139.356680;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 五十公野公園 -->
+    <a-entity id="model-ijimino"
+        gps-entity-place="latitude:37.939869;longitude:139.356680;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-fukiyakoji" gps-entity-place="latitude:37.951780;longitude:139.327276;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 蕗谷虹児記念館 -->
+    <a-entity id="model-fukiyakoji"
+        gps-entity-place="latitude:37.951780;longitude:139.327276;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-suwa" gps-entity-place="latitude:37.944214;longitude:139.332004;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 諏訪神社 -->
+    <a-entity id="model-suwa"
+        gps-entity-place="latitude:37.944214;longitude:139.332004;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-rengaya" gps-entity-place="latitude:37.9490054;longitude:139.3244045;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- コーヒーマリーナ煉瓦屋 -->
+    <a-entity id="model-rengaya"
+        gps-entity-place="latitude:37.9490054;longitude:139.3244045;"
+        rotation="0 180 0" visible="false"></a-entity>
 
-    <a-entity id="model-history-library" gps-entity-place="latitude:37.951279909157336;longitude:139.32774756292181;" scale="1 1 1" position="0 10 0" rotation="0 180 0" visible="false"></a-entity>
+    <!-- 新発田歴史図書館 -->
+    <a-entity id="model-history-library"
+        gps-entity-place="latitude:37.951279909157336;longitude:139.32774756292181;"
+        rotation="0 180 0" visible="false"></a-entity>
 
 </a-scene>
 
@@ -123,41 +187,126 @@ html,body{
 <script src="collection-tracker.js"></script>
 
 <script>
+
+// ================================================
+// しばコレ AR 設定エリア
+// 基本的に変更するのはここだけ
+// ================================================
+
+const AR_CONFIG = {
+
+    // --------------------------------------------
+    // 1. 表示距離
+    // --------------------------------------------
+
+    ACTIVE_RADIUS: 300,       // モデル表示距離（m）
+
+
+    // --------------------------------------------
+    // 2. モデル全体のサイズ
+    // --------------------------------------------
+
+    MODEL_SIZE_MULTIPLIER: 4.8, // 全モデル共通サイズ倍率
+
+
+    // --------------------------------------------
+    // 3. 距離によるサイズ倍率
+    // --------------------------------------------
+    // 距離が近いほどモデルを小さくする
+    //
+    // 50m  : 40%
+    // 100m : 60%
+    // 200m : 80%
+    // 300m : 100%
+    //
+    // 数値は自由に変更可能
+    // 距離と倍率は昇順に並べる
+
+    DISTANCE_SCALE: [
+        { distance: 50,  scale: 0.40 },
+        { distance: 100, scale: 0.60 },
+        { distance: 200, scale: 0.80 },
+        { distance: 300, scale: 1.00 }
+    ],
+
+
+    // --------------------------------------------
+    // 4. モデルの基準高さ
+    // --------------------------------------------
+    // 各モデルのtargetHeightは
+    // 下のモデル一覧で個別に設定
+
+    DEFAULT_TARGET_HEIGHT: 6,
+
+
+    // --------------------------------------------
+    // 5. モデル表示位置
+    // --------------------------------------------
+
+    MODEL_HEIGHT_OFFSET: 10,  // 高さオフセット（m）
+
+
+    // --------------------------------------------
+    // 6. GPS設定
+    // --------------------------------------------
+
+    GPS_MIN_DISTANCE: 5,      // GPS更新距離（m）
+    GPS_TIME_INTERVAL: 1000,  // GPS更新間隔（ms）
+
+    GPS_HIGH_ACCURACY: true,
+    GPS_MAXIMUM_AGE: 0,
+    GPS_TIMEOUT: 30000,
+
+
+    // --------------------------------------------
+    // 7. カメラ設定
+    // --------------------------------------------
+
+    CAMERA_FAR: 500,
+    CAMERA_NEAR: 0.5
+
+};
+
+
+// ================================================
+// 設定値をA-Frameに反映
+// ================================================
+
 const debug = document.getElementById("debug");
 
-const ACTIVE_RADIUS = 300;
+const scene = document.getElementById("scene");
+
+const camera = document.getElementById("ar-camera");
+
+// AR.js設定
+scene.setAttribute(
+    "arjs",
+    `sourceType:webcam;
+     gpsMinDistance:${AR_CONFIG.GPS_MIN_DISTANCE};
+     gpsTimeInterval:${AR_CONFIG.GPS_TIME_INTERVAL};
+     debugUIEnabled:false;`
+);
+
+// カメラ設定
+camera.setAttribute(
+    "camera",
+    `far:${AR_CONFIG.CAMERA_FAR};near:${AR_CONFIG.CAMERA_NEAR}`
+);
+
+
+// ================================================
+// 管理用データ
+// ================================================
 
 const states = new Map();
 const baseScales = new Map();
 const spotDistances = new Map();
 
-// 距離ごとの倍率
-// 300m = 100%
-// 200m = 80%
-// 100m = 60%
-// 50m以下 = 40%
-function getDistanceFactor(distance) {
 
-    if (!Number.isFinite(distance)) return 1;
-
-    if (distance <= 50) return 0.40;
-
-    if (distance <= 100) {
-        return 0.40 + (distance - 50) / 50 * 0.20;
-    }
-
-    if (distance <= 200) {
-        return 0.60 + (distance - 100) / 100 * 0.20;
-    }
-
-    if (distance <= 300) {
-        return 0.80 + (distance - 200) / 100 * 0.20;
-    }
-
-    return 1.00;
-}
-
+// ================================================
 // エラー表示
+// ================================================
+
 window.addEventListener("error", function(e) {
 
     debug.textContent =
@@ -174,7 +323,11 @@ window.addEventListener("unhandledrejection", function(e) {
         e.reason;
 });
 
+
+// ================================================
 // 21個のモデル一覧
+// ================================================
+
 const spots = [
 
     {
@@ -368,7 +521,47 @@ const spots = [
 
 ];
 
+
+// ================================================
+// 距離によるサイズ倍率を計算
+// ================================================
+
+function getDistanceFactor(distance) {
+
+    if (!Number.isFinite(distance)) return 1;
+
+    const settings = AR_CONFIG.DISTANCE_SCALE;
+
+    if (!settings || settings.length === 0) return 1;
+
+    if (distance <= settings[0].distance) {
+        return settings[0].scale;
+    }
+
+    for (let i = 1; i < settings.length; i++) {
+
+        const previous = settings[i - 1];
+        const current = settings[i];
+
+        if (distance <= current.distance) {
+
+            const ratio =
+                (distance - previous.distance) /
+                (current.distance - previous.distance);
+
+            return previous.scale +
+                (current.scale - previous.scale) * ratio;
+        }
+    }
+
+    return settings[settings.length - 1].scale;
+}
+
+
+// ================================================
 // モデルの自動サイズ調整
+// ================================================
+
 function autoScaleModel(entity, modelObject, spot) {
 
     if (!modelObject) {
@@ -379,7 +572,6 @@ function autoScaleModel(entity, modelObject, spot) {
     }
 
     entity.object3D.updateMatrixWorld(true);
-
     modelObject.updateMatrixWorld(true);
 
     const box = new THREE.Box3().setFromObject(modelObject);
@@ -390,7 +582,8 @@ function autoScaleModel(entity, modelObject, spot) {
 
     const originalHeight = size.y;
 
-    const targetHeight = spot.targetHeight || 4.5;
+    const targetHeight =
+        spot.targetHeight || AR_CONFIG.DEFAULT_TARGET_HEIGHT;
 
     if (
         !Number.isFinite(originalHeight) ||
@@ -410,7 +603,6 @@ function autoScaleModel(entity, modelObject, spot) {
 
     baseScales.set(spot.id, baseScale);
 
-    // このモデル自身の距離を使ってサイズ調整
     applyDistanceScale(
         spot.id,
         spotDistances.get(spot.id)
@@ -434,13 +626,16 @@ function autoScaleModel(entity, modelObject, spot) {
     );
 }
 
+
+// ================================================
 // 距離に応じたサイズ調整
+// ================================================
+
 function applyDistanceScale(spotId, distance) {
 
     const baseScale = baseScales.get(spotId);
 
     if (!Number.isFinite(baseScale)) return;
-
     if (!Number.isFinite(distance)) return;
 
     const entity = document.getElementById(
@@ -449,14 +644,10 @@ function applyDistanceScale(spotId, distance) {
 
     if (!entity) return;
 
-    // 全モデルを4倍
-    // 前回の1.2倍設定からさらに4倍
-    const MODEL_SIZE_MULTIPLIER = 4.8;
-
     const finalScale =
         baseScale *
         getDistanceFactor(distance) *
-        MODEL_SIZE_MULTIPLIER;
+        AR_CONFIG.MODEL_SIZE_MULTIPLIER;
 
     entity.object3D.scale.set(
         finalScale,
@@ -467,11 +658,26 @@ function applyDistanceScale(spotId, distance) {
     entity.object3D.updateMatrixWorld(true);
 }
 
+
+// ================================================
 // モデル読み込みイベント
+// ================================================
+
 spots.forEach(spot => {
 
     const entity = document.getElementById(
         `model-${spot.id}`
+    );
+
+    if (!entity) {
+        console.error("モデル用Entityがありません:", spot.id);
+        return;
+    }
+
+    // 高さオフセットを設定
+    entity.setAttribute(
+        "position",
+        `0 ${AR_CONFIG.MODEL_HEIGHT_OFFSET} 0`
     );
 
     states.set(spot.id, "待機中");
@@ -500,19 +706,26 @@ spots.forEach(spot => {
     });
 });
 
+
+// ================================================
 // 度数をラジアンに変換
+// ================================================
+
 function rad(v) {
 
     return v * Math.PI / 180;
 }
 
+
+// ================================================
 // 2地点間の距離を計算
+// ================================================
+
 function distanceMeters(lat1, lng1, lat2, lng2) {
 
     const R = 6371000;
 
     const dLat = rad(lat2 - lat1);
-
     const dLng = rad(lng2 - lng1);
 
     const a =
@@ -528,7 +741,11 @@ function distanceMeters(lat1, lng1, lat2, lng2) {
         );
 }
 
-// 300m以内のモデルをすべて表示
+
+// ================================================
+// 表示範囲内のモデルをすべて表示
+// ================================================
+
 function showModelsWithinRadius(lat, lng) {
 
     let visibleCount = 0;
@@ -539,7 +756,6 @@ function showModelsWithinRadius(lat, lng) {
             `model-${spot.id}`
         );
 
-        // モデルごとの距離を計算
         const distance = distanceMeters(
             lat,
             lng,
@@ -552,8 +768,8 @@ function showModelsWithinRadius(lat, lng) {
             distance
         );
 
-        // 300m以内なら表示
-        const isActive = distance <= ACTIVE_RADIUS;
+        const isActive =
+            distance <= AR_CONFIG.ACTIVE_RADIUS;
 
         entity.setAttribute(
             "visible",
@@ -590,7 +806,7 @@ function showModelsWithinRadius(lat, lng) {
 
         } else {
 
-            // 300m圏外なら読み込み解除
+            // 表示範囲外なら読み込み解除
             if (entity.hasAttribute("gltf-model")) {
 
                 entity.removeAttribute("gltf-model");
@@ -612,7 +828,11 @@ function showModelsWithinRadius(lat, lng) {
     return visibleCount;
 }
 
+
+// ================================================
 // GPS監視開始
+// ================================================
+
 if (!navigator.geolocation) {
 
     debug.textContent =
@@ -633,14 +853,11 @@ if (!navigator.geolocation) {
         p => {
 
             const lat = p.coords.latitude;
-
             const lng = p.coords.longitude;
-
             const accuracy = p.coords.accuracy;
 
             // 最寄り地点を調べる
             let nearest = null;
-
             let nearestDistance = Infinity;
 
             spots.forEach(spot => {
@@ -655,19 +872,18 @@ if (!navigator.geolocation) {
                 if (d < nearestDistance) {
 
                     nearestDistance = d;
-
                     nearest = spot;
                 }
             });
 
-            // 300m以内のモデルをすべて表示
+            // 表示範囲内のモデルをすべて表示
             const visibleCount =
                 showModelsWithinRadius(lat, lng);
 
-            // 300m以内のモデル一覧
+            // 表示中モデル一覧
             const visibleModels = spots
                 .filter(spot =>
-                    spotDistances.get(spot.id) <= ACTIVE_RADIUS
+                    spotDistances.get(spot.id) <= AR_CONFIG.ACTIVE_RADIUS
                 )
                 .map(spot => {
 
@@ -689,7 +905,7 @@ if (!navigator.geolocation) {
 
             const activeText = visibleModels.length > 0
                 ? visibleModels.join("\n")
-                : "300m以内にモデルはありません";
+                : `${AR_CONFIG.ACTIVE_RADIUS}m以内にモデルはありません`;
 
             debug.textContent =
 
@@ -702,15 +918,27 @@ GPS精度:${accuracy.toFixed(1)} m
 距離:${nearestDistance.toFixed(1)} m
 設置座標:${nearest ? `${nearest.lat}, ${nearest.lng}` : "-"}
 
-300m以内のモデル
+${AR_CONFIG.ACTIVE_RADIUS}m以内のモデル
 表示数：${visibleCount}個
 
 ${activeText}
 
-自動サイズ調整
-距離による倍率：モデルごとに個別計算
-全体サイズ倍率：4.8倍
-表示高さオフセット：10m`;
+========== AR設定 ==========
+
+表示距離：${AR_CONFIG.ACTIVE_RADIUS}m
+全体サイズ倍率：${AR_CONFIG.MODEL_SIZE_MULTIPLIER}倍
+高さオフセット：${AR_CONFIG.MODEL_HEIGHT_OFFSET}m
+
+距離別サイズ倍率
+${AR_CONFIG.DISTANCE_SCALE.map(
+    s => `${s.distance}m：${(s.scale * 100).toFixed(0)}%`
+).join("\n")}
+
+GPS更新距離：${AR_CONFIG.GPS_MIN_DISTANCE}m
+GPS更新間隔：${AR_CONFIG.GPS_TIME_INTERVAL}ms
+
+カメラ描画距離：${AR_CONFIG.CAMERA_FAR}m
+カメラ描画開始距離：${AR_CONFIG.CAMERA_NEAR}m`;
         },
 
         e => {
@@ -729,12 +957,13 @@ ${activeText}
         },
 
         {
-            enableHighAccuracy:true,
-            maximumAge:0,
-            timeout:30000
+            enableHighAccuracy:AR_CONFIG.GPS_HIGH_ACCURACY,
+            maximumAge:AR_CONFIG.GPS_MAXIMUM_AGE,
+            timeout:AR_CONFIG.GPS_TIMEOUT
         }
     );
 }
+
 </script>
 
 <script src="ar-ui.js"></script>
