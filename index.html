@@ -91,11 +91,6 @@ html,body{
         gps-entity-place="latitude:37.94367248807764;longitude:139.3323475293261;"
         rotation="0 180 0" visible="false"></a-entity>
 
-    <!-- テスト用SL -->
-    <a-entity id="model-sl-test"
-        gps-entity-place="latitude:37.955482;longitude:139.338409;"
-        rotation="0 180 0" visible="false"></a-entity>
-
     <!-- 王紋酒造 -->
     <a-entity id="model-oumon"
         gps-entity-place="latitude:37.94436989072327;longitude:139.33066511399528;"
@@ -113,7 +108,7 @@ html,body{
 
     <!-- 新潟職業能力開発短期大学校 -->
     <a-entity id="model-hellotore"
-        gps-entity-place="latitude:37.956180665279945;longitude:139.3357215238881;"
+        gps-entity-place="latitude:37.955482;longitude:139.338409;"
         rotation="0 180 0" visible="false"></a-entity>
 
     <!-- あやめの湯 -->
@@ -332,7 +327,7 @@ window.addEventListener("unhandledrejection", function(e) {
 
 
 // ================================================
-// 22個のモデル一覧
+// 21個のモデル一覧
 // ================================================
 
 const spots = [
@@ -360,15 +355,6 @@ const spots = [
         name:"東公園のSL",
         lat:37.94367248807764,
         lng:139.3323475293261,
-        model:"SL .glb",
-        targetHeight:4.5
-    },
-
-    {
-        id:"sl-test",
-        name:"テスト用SL",
-        lat:37.955482,
-        lng:139.338409,
         model:"SL .glb",
         targetHeight:4.5
     },
@@ -403,8 +389,8 @@ const spots = [
     {
         id:"hellotore",
         name:"新潟職業能力開発短期大学校",
-        lat:37.956180665279945,
-        lng:139.3357215238881,
+        lat:37.955482,
+        lng:139.338409,
         model:"hellotore_kun.glb",
         targetHeight:6
     },
