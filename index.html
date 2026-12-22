@@ -1,165 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>しばコレ 3Dモデルサイズ調整</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>しばコレ 3Dモデルサイズ調整・プレビュー</title>
 <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#2b3c55;--text:#eef4ff;--muted:#a8b6ca;--accent:#55a7ff}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#0b1220,#111c2e);color:var(--text);font-family:system-ui,sans-serif;padding:18px}
-main{max-width:1100px;margin:auto}
-h1{font-size:clamp(23px,4vw,32px);margin:0 0 8px}
-p{color:var(--muted);line-height:1.6}
-.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.9fr);gap:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}
-.preview{height:480px;overflow:hidden;padding:0;background:#0b1525}
-a-scene{width:100%;height:100%;display:block}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#0b1220;color:#eef4ff;font-family:system-ui,sans-serif}
+main{max-width:1100px;margin:auto}h1{font-size:clamp(22px,4vw,32px);margin:0 0 8px}p{color:#a8b6ca;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.9fr);gap:16px}
+.panel{background:#151f31;border:1px solid #2b3c55;border-radius:14px;padding:17px;margin:14px 0}
+.viewer{height:480px;padding:0;overflow:hidden;background:#101a2b}
+.viewer a-scene{width:100%;height:100%;display:block}
 label{display:block;font-weight:650;margin:12px 0 7px}
-select,input[type=range]{width:100%}
-select{background:#0d1727;color:var(--text);border:1px solid #40516b;border-radius:9px;padding:12px;font-size:16px}
-input[type=range]{accent-color:var(--accent);margin:15px 0}
+select,input[type=url]{width:100%;padding:12px;border-radius:9px;border:1px solid #40516b;background:#0d1727;color:white;font-size:15px}
+input[type=range]{width:100%;accent-color:#55a7ff}
 .value{font-size:28px;font-weight:750;color:#8bc5ff}
-.code{background:#08101d;border:1px solid #33445d;border-radius:9px;padding:13px;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;color:#b9e3ff}
-button{border:0;border-radius:9px;padding:10px 14px;background:#1976d2;color:white;font-size:14px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
-.note{font-size:13px}
-.status{font-size:14px;min-height:24px;color:#ffd98a}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{height:390px}}
+button{padding:11px 15px;border:0;border-radius:9px;background:#1976d2;color:white;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+.code{padding:13px;background:#08101d;border:1px solid #33445d;border-radius:9px;font:15px ui-monospace,monospace;color:#b9e3ff;overflow-wrap:anywhere}
+.status{min-height:25px;font-size:14px;color:#ffd98a;overflow-wrap:anywhere}
+.small{font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.viewer{height:380px}}
 </style>
 </head>
 <body>
 <main>
-<h1>しばコレ 3Dモデルサイズ調整ツール</h1>
-<p>GitHubに置いてあるGLBを読み込み、実際のモデルを見ながら <code>targetHeight</code> を調整できます。プレビューはマウス・指で回転できます。</p>
+<h1>しばコレ 3Dモデルサイズ調整</h1>
+<p>GitHubにあるGLBを直接読み込み、実際のモデルを見ながら <code>targetHeight</code> を調整できます。</p>
 <div class="layout">
-  <section>
-    <div class="panel preview">
-      <a-scene embedded vr-mode-ui="enabled:false" background="color: #0b1525"
-        renderer="colorManagement:true;antialias:true">
-        <a-assets timeout="30000"><a-asset-item id="modelAsset"></a-asset-item></a-assets>
-        <a-entity light="type:ambient;intensity:1.4"></a-entity>
-        <a-entity light="type:directional;intensity:1.1" position="2 4 3"></a-entity>
-        <a-grid position="0 -1 0" rotation="0 0 0" width="20" height="20" color="#40516b"></a-grid>
-        <a-entity id="model" gltf-model="#modelAsset" position="0 0 -3" rotation="0 180 0"></a-entity>
-        <a-entity camera look-controls position="0 1.2 0"></a-entity>
-      </a-scene>
-    </div>
-    <div class="panel">
-      <div class="status" id="status">モデルを選択してください。</div>
-      <p class="note">モデルが表示されない場合は、ファイル名が違うか、GitHub上の保存場所が異なる可能性があります。その場合は「GLBのURL」欄にRaw URLを入力してください。</p>
-    </div>
-  </section>
-  <section>
-    <div class="panel">
-      <label for="modelSelect">① モデルを選択</label>
-      <select id="modelSelect"></select>
-      <label for="customUrl">GLBのURL（必要な場合のみ）</label>
-      <input id="customUrl" type="url" placeholder="https://raw.githubusercontent.com/.../model.glb"
-        style="width:100%;padding:11px;border-radius:9px;background:#0d1727;color:white;border:1px solid #40516b">
-      <button id="loadCustom">このURLを読み込む</button>
-      <label for="height">② 基準高さ（targetHeight）</label>
-      <div class="value"><output id="heightValue">6.0</output> m</div>
-      <input id="height" type="range" min="0.5" max="20" step="0.1" value="6">
-      <p class="note">0.5 m ～ 20 m（0.1 m刻み）</p>
-    </div>
-    <div class="panel">
-      <label>③ ARコードに入力する値</label>
-      <div class="code" id="code">targetHeight: 6</div>
-      <button id="copy">コードをコピー</button>
-      <p class="note">この値はARコード内の該当モデルの <code>targetHeight</code> に入力してください。既存の全体倍率や距離による倍率は変更しません。</p>
-    </div>
-  </section>
+<section>
+<div class="panel viewer">
+<a-scene id="previewScene" embedded vr-mode-ui="enabled:false"
+ background="color:#101a2b" renderer="antialias:true;colorManagement:true"
+ loading-screen="enabled:false">
+ <a-entity light="type:ambient;intensity:1.5"></a-entity>
+ <a-entity light="type:directional;intensity:1.2" position="2 4 3"></a-entity>
+ <a-grid position="0 -1 0" width="20" height="20" color="#52647d"></a-grid>
+ <a-entity id="previewModel" position="0 0 0"></a-entity>
+ <a-entity id="previewCamera" camera="active:true" position="0 1.2 5"></a-entity>
+</a-scene>
+</div>
+<div class="panel">
+<div class="status" id="status">A-Frameを起動しています...</div>
+<p class="small">モデルをドラッグすると回転できます。ホイールで視点の距離を調整できます。</p>
+</div>
+</section>
+<section>
+<div class="panel">
+<label for="modelSelect">① モデルを選択</label>
+<select id="modelSelect"></select>
+<label for="customUrl">GLBのURL（任意）</label>
+<input id="customUrl" type="url" placeholder="https://raw.githubusercontent.com/.../model.glb">
+<button id="loadCustom">このURLを読み込む</button>
+<label for="height">② targetHeight</label>
+<div class="value"><output id="heightValue">6.0</output> m</div>
+<input id="height" type="range" min="0.5" max="20" step="0.1" value="6">
+<p class="small">0.5～20m、0.1m刻み。スライダーを動かすとプレビューの大きさも変わります。</p>
+</div>
+<div class="panel">
+<label>③ ARコードに入力する値</label>
+<div class="code" id="code">targetHeight: 6.0</div>
+<button id="copy">コードをコピー</button>
+<p class="small">ARコード内の該当モデルの <code>targetHeight</code> に入力してください。共通倍率4.8や距離倍率は変更しません。</p>
+</div>
+</section>
 </div>
 </main>
 <script>
-const REPO = "https://raw.githubusercontent.com/kopepanman/aframe-test/main/";
-const models = [
-["新発田城","shibatacastle.glb",6],
-["蔵春閣","Zousyunkaku.glb",6],
-["東公園のSL","SL%20.glb",4.5],
-["王紋酒造","Oumon.glb",6],
-["新発田駅","shibata_station.glb",7],
-["五十公野メンチカツや","Mwnchikatsu.glb",4.5],
-["新潟職業能力開発短期大学校","hellotore_kun.glb",6],
-["あやめの湯","ayamenoyu.glb",6],
-["イクネスしばた","ikunesu_shibata_building.glb",6],
-["カルチャーセンター","karutya_hata.glb",6],
-["パーラーやお家","PaaraYAOYA.glb",6],
-["ボン・タケダ","bontakeda_shibata.glb",6],
-["文化洋食ino","ino.glb",6],
-["やすけカレー","yasuke.glb",6],
-["レストラン蒲城","蒲城.glb",6],
-["菊水","Funaguchi.glb",6],
-["五十公野公園","Ijimino.glb",4.5],
-["蕗谷虹児記念館","hukiyakouzi2.glb",6],
-["諏訪神社","shibata_suwa_shrine_gate.glb",4.5],
-["コーヒーマリーナ煉瓦屋","RengaYA.glb",6],
-["新発田歴史図書館","RekishiTosyokan.glb",6]
+const RAW="https://raw.githubusercontent.com/kopepanman/aframe-test/main/";
+const models=[
+{name:"新発田城",file:"shibatacastle.glb",height:6},
+{name:"蔵春閣",file:"Zousyunkaku.glb",height:6},
+{name:"東公園のSL",file:"SL .glb",height:4.5},
+{name:"王紋酒造",file:"Oumon.glb",height:6},
+{name:"新発田駅",file:"shibata_station.glb",height:7},
+{name:"五十公野メンチカツや",file:"Mwnchikatsu.glb",height:4.5},
+{name:"新潟職業能力開発短期大学校",file:"hellotore_kun.glb",height:6},
+{name:"あやめの湯",file:"ayamenoyu.glb",height:6},
+{name:"イクネスしばた",file:"ikunesu_shibata_building.glb",height:6},
+{name:"カルチャーセンター",file:"karutya_hata.glb",height:6},
+{name:"パーラーやお家",file:"PaaraYAOYA.glb",height:6},
+{name:"ボン・タケダ",file:"bontakeda_shibata.glb",height:6},
+{name:"文化洋食ino",file:"ino.glb",height:6},
+{name:"やすけカレー",file:"yasuke.glb",height:6},
+{name:"レストラン蒲城",file:"蒲城.glb",height:6},
+{name:"五十公野公園",file:"Ijimino.glb",height:4.5},
+{name:"蕗谷虹児記念館",file:"hukiyakouzi2.glb",height:6},
+{name:"諏訪神社",file:"shibata_suwa_shrine_gate.glb",height:4.5},
+{name:"コーヒーマリーナ煉瓦屋",file:"RengaYA.glb",height:6},
+{name:"新発田歴史図書館",file:"RekishiTosyokan.glb",height:6},
+{name:"Funaguchi（このリポジトリでは未確認）",file:"Funaguchi.glb",height:6,missing:true}
 ];
-const select=document.getElementById("modelSelect");
-const height=document.getElementById("height");
-const status=document.getElementById("status");
-const entity=document.getElementById("model");
-const asset=document.getElementById("modelAsset");
-const scene=document.querySelector("a-scene");
-let selectedName="";
-let baseModelHeight=1;
-models.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m[0]+"（"+decodeURIComponent(m[1])+"）";select.appendChild(o)});
-function setHeight(v){
-  height.value=v;
-  document.getElementById("heightValue").textContent=Number(v).toFixed(1);
-  document.getElementById("code").textContent=`targetHeight: ${Number(v).toFixed(1)}`;
-  // Preview size is a visual reference; model height is normalized to the selected target height.
-  if(entity.object3D){
-    entity.object3D.scale.setScalar(Number(v) / baseModelHeight);
-  }
+const sel=document.getElementById("modelSelect"),slider=document.getElementById("height");
+const modelEl=document.getElementById("previewModel"),statusEl=document.getElementById("status");
+const scene=document.getElementById("previewScene");
+let originalHeight=1,currentHeight=6,dragging=false,lastX=0,lastY=0,rotX=0,rotY=0,loadToken=0;
+models.forEach((m,i)=>{let o=document.createElement("option");o.value=i;o.textContent=m.name+" — "+m.file;sel.appendChild(o)});
+function setStatus(t){statusEl.textContent=t}
+function updateHeight(v){
+ currentHeight=Number(v);slider.value=currentHeight;
+ document.getElementById("heightValue").textContent=currentHeight.toFixed(1);
+ document.getElementById("code").textContent="targetHeight: "+currentHeight.toFixed(1);
+ // Preview is normalized to a manageable on-screen size; slider changes it proportionally.
+ const scale=(currentHeight/6)*(1.8/originalHeight);
+ if(modelEl.object3D) modelEl.object3D.scale.setScalar(scale);
 }
-function loadModel(url,name,initialHeight){
-  selectedName=name;
-  status.textContent="モデルを読み込み中...";
-  entity.removeAttribute("gltf-model");
-  asset.setAttribute("src",url);
-  entity.setAttribute("gltf-model","#modelAsset");
-  entity.addEventListener("model-loaded",function onLoaded(e){
-    entity.removeEventListener("model-loaded",onLoaded);
-    const obj=entity.getObject3D("mesh");
-    if(obj){
-      const THREE=AFRAME.THREE;
-      const box=new THREE.Box3().setFromObject(obj);
-      const size=new THREE.Vector3();
-      box.getSize(size);
-      const h=size.y || 1;
-      baseModelHeight=h;
-      entity.object3D.scale.setScalar(Number(height.value)/baseModelHeight);
-      entity.object3D.position.set(0,0,-3);
-      entity.object3D.rotation.set(0,Math.PI,0);
-    }
-    status.textContent="読み込み完了："+name;
-  });
-  entity.addEventListener("model-error",function onError(){
-    status.textContent="読み込み失敗："+name+"（ファイル名・保存場所・公開設定を確認してください）";
-  },{once:true});
-  setHeight(initialHeight);
+function urlFor(file){return RAW+encodeURIComponent(file).replace(/%2F/g,"/")}
+function load(url,name,h){
+ const token=++loadToken;
+ updateHeight(h);
+ modelEl.removeAttribute("gltf-model");
+ if(modelEl.getObject3D("mesh")) modelEl.removeObject3D("mesh");
+ originalHeight=1;
+ setStatus("読み込み中："+name+" …");
+ const onLoaded=(ev)=>{
+   if(token!==loadToken)return;
+   modelEl.removeEventListener("model-loaded",onLoaded);
+   modelEl.removeEventListener("model-error",onError);
+   const obj=modelEl.getObject3D("mesh");
+   if(!obj){setStatus("モデルは取得できましたが、3Dデータを認識できませんでした。");return}
+   const THREE=AFRAME.THREE,box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3();
+   box.getSize(size);originalHeight=Math.max(size.y,0.001);
+   const center=new THREE.Vector3();box.getCenter(center);
+   obj.position.sub(center);
+   modelEl.object3D.rotation.set(0,rotY,0);
+   updateHeight(currentHeight);
+   setStatus("読み込み完了："+name+"（元の高さ "+originalHeight.toFixed(2)+"）");
+ };
+ const onError=(ev)=>{
+   if(token!==loadToken)return;
+   modelEl.removeEventListener("model-loaded",onLoaded);
+   setStatus("読み込み失敗："+name+"。URL・ファイル名・GitHubの公開状態を確認してください。");
+ };
+ modelEl.addEventListener("model-loaded",onLoaded);
+ modelEl.addEventListener("model-error",onError);
+ modelEl.setAttribute("gltf-model","url("+url+")");
+ setTimeout(()=>{if(token===loadToken && statusEl.textContent.startsWith("読み込み中："))setStatus("まだ読み込み中です。ファイル容量が大きい場合は少し待ってください。続く場合はURLか通信を確認してください。");},20000);
 }
-select.addEventListener("change",()=>{
-  const m=models[Number(select.value)];
-  const url=REPO+encodeURI(m[1]).replaceAll("%2520","%20");
-  setHeight(m[2]);
-  loadModel(url,m[0],m[2]);
+sel.addEventListener("change",()=>{
+ const m=models[Number(sel.value)];
+ if(m.missing){setStatus("このリポジトリのファイル一覧では "+m.file+" を確認できません。別のモデルを選ぶか、正しいGLB URLを入力してください。");return}
+ load(urlFor(m.file),m.name,m.height);
 });
-height.addEventListener("input",()=>setHeight(height.value));
+slider.addEventListener("input",()=>updateHeight(slider.value));
 document.getElementById("loadCustom").addEventListener("click",()=>{
-  const url=document.getElementById("customUrl").value.trim();
-  if(!url){status.textContent="GLBのURLを入力してください。";return}
-  loadModel(url,"指定URLのモデル",Number(height.value));
+ const u=document.getElementById("customUrl").value.trim();
+ if(!/^https:\/\/.+\.glb($|\?)/i.test(u)){setStatus("https:// から始まるGLBのURLを入力してください。");return}
+ load(u,"指定URL",Number(slider.value));
 });
 document.getElementById("copy").addEventListener("click",async()=>{
-  const text=document.getElementById("code").textContent;
-  try{await navigator.clipboard.writeText(text);status.textContent="コードをコピーしました。"}
-  catch(e){status.textContent="コピーできませんでした。コードを選択してコピーしてください。"}
+ try{await navigator.clipboard.writeText(document.getElementById("code").textContent);setStatus("targetHeightをコピーしました。")}
+ catch(e){setStatus("コピーできません。コード欄を選択してコピーしてください。")}
 });
-if(models.length){select.value="0";select.dispatchEvent(new Event("change"));}
+// Drag to rotate model; wheel zooms the camera.
+const canvasEvents=()=>{
+ const canvas=scene.canvas;if(!canvas)return;
+ canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
+ canvas.addEventListener("pointerup",()=>dragging=false);
+ canvas.addEventListener("pointercancel",()=>dragging=false);
+ canvas.addEventListener("pointermove",e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*0.01;rotX+=(e.clientY-lastY)*0.01;lastX=e.clientX;lastY=e.clientY;modelEl.object3D.rotation.set(rotX,rotY,0)});
+ canvas.addEventListener("wheel",e=>{e.preventDefault();const cam=document.getElementById("previewCamera");const z=cam.object3D.position.z+Math.sign(e.deltaY)*0.35;cam.object3D.position.z=Math.max(2,Math.min(12,z));},{passive:false});
+};
+if(scene.hasLoaded)canvasEvents();else scene.addEventListener("loaded",canvasEvents,{once:true});
+sel.value="0";
+load(urlFor(models[0].file),models[0].name,models[0].height);
 </script>
 </body>
 </html>
