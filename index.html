@@ -2,168 +2,127 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>スート・マージャン (Suit Mahjong)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>しばコレ モデルサイズ調整ツール</title>
 <style>
-  :root {
-    --bg-felt: #164e32;
-    --bg-felt-dark: #0d3320;
-    --card-bg: #ffffff;
-    --card-border: #cbd5e1;
-    --text-main: #f8fafc;
-    --accent-gold: #fbbf24;
-    --accent-red: #ef4444;
-    --accent-blue: #3b82f6;
-    --accent-green: #22c55e;
-  }
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--line:#29384f;--text:#eef4ff;--muted:#a8b6ca;--accent:#55a7ff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#0b1220,#111c2e);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px}
+.sub{color:var(--muted);line-height:1.65;margin:0 0 22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+label{display:block;font-weight:650;margin:0 0 9px}
+select,input[type=range]{width:100%}
+select{background:#0d1727;color:var(--text);border:1px solid #40516b;border-radius:10px;padding:13px;font-size:16px}
+.range-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.value{font-size:30px;font-weight:750;color:#8bc5ff;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--accent);margin:18px 0 8px;cursor:pointer}
+.limits{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.meta{color:var(--muted);font-size:14px;line-height:1.6;margin-top:10px}
+.code{background:#08101d;border:1px solid #33445d;border-radius:10px;padding:16px;overflow-wrap:anywhere;font:15px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9e3ff}
+button{border:0;border-radius:10px;padding:11px 16px;background:#1976d2;color:white;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
+button:active{transform:translateY(1px)}
+.note{font-size:13px;color:var(--muted);line-height:1.7}
+.pill{display:inline-block;border:1px solid #3b5878;color:#b9d9ff;border-radius:999px;padding:4px 9px;font-size:12px;margin-bottom:12px}
+@media(max-width:520px){body{padding:16px}.panel{padding:16px}.value{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <span class="pill">しばコレ / 調整用</span>
+  <h1>モデルサイズ調整ツール</h1>
+  <p class="sub">モデルを選び、スライダーで基準高さを調整すると、ARコードに入力する <code>targetHeight</code> の値が自動で表示されます。</p>
 
-  * {
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
+  <section class="panel">
+    <label for="model">① 調整するモデル</label>
+    <select id="model"></select>
+    <p class="meta" id="filename"></p>
+  </section>
 
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: radial-gradient(circle at center, var(--bg-felt) 0%, var(--bg-felt-dark) 100%);
-    color: var(--text-main);
-    height: 100dvh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
+  <section class="panel">
+    <div class="range-head">
+      <label for="height">② 基準高さ（targetHeight）</label>
+      <output class="value" id="heightValue">6.0 m</output>
+    </div>
+    <input id="height" type="range" min="0.5" max="20" step="0.1" value="6">
+    <div class="limits"><span>0.5 m（小さい）</span><span>20 m（大きい）</span></div>
+    <p class="meta">この値は、モデルの元の高さを何mに合わせるかを指定します。スライダーを動かすと下のコードが更新されます。</p>
+  </section>
 
-  /* ヘッダー */
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 16px;
-    background: rgba(0, 0, 0, 0.35);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.9rem;
-    z-index: 10;
-  }
+  <section class="panel">
+    <label>③ ARコードに入力する値</label>
+    <div class="code" id="code">targetHeight:6</div>
+    <button id="copy">コードをコピー</button>
+    <p class="meta" id="copyStatus" aria-live="polite"></p>
+  </section>
 
-  .title-area {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: bold;
-    font-size: 1.05rem;
-    color: var(--accent-gold);
+  <section class="panel">
+    <label>現在の共通設定</label>
+    <div class="code">MODEL_SIZE_MULTIPLIER: 4.8</div>
+    <p class="note">このツールはモデルごとの <code>targetHeight</code> を調整します。現在のARでは、最終サイズは「基準倍率 × 距離倍率 × 4.8」で決まります。距離別倍率や全体倍率は変更しません。</p>
+  </section>
+  <p class="note">※ これはサイズ設定値を決めるツールです。GLBモデルそのものを表示する3Dプレビューではありません。実際の見え方はモデルの形状・元データの大きさ・表示距離によって変わります。</p>
+</main>
+<script>
+const models = [
+  {id:"castle",name:"新発田城",file:"shibatacastle.glb",height:6},
+  {id:"zousyunkaku",name:"蔵春閣",file:"Zousyunkaku.glb",height:6},
+  {id:"sl",name:"東公園のSL",file:"SL .glb",height:4.5},
+  {id:"oumon",name:"王紋酒造",file:"Oumon.glb",height:6},
+  {id:"station",name:"新発田駅",file:"shibata_station.glb",height:7},
+  {id:"menchi",name:"五十公野メンチカツや",file:"Mwnchikatsu.glb",height:4.5},
+  {id:"hellotore",name:"新潟職業能力開発短期大学校",file:"hellotore_kun.glb",height:6},
+  {id:"ayamenoyu",name:"あやめの湯",file:"ayamenoyu.glb",height:6},
+  {id:"ikunesu",name:"イクネスしばた",file:"ikunesu_shibata_building.glb",height:6},
+  {id:"culture-center",name:"カルチャーセンター",file:"karutya_hata.glb",height:6},
+  {id:"parlor-yaoya",name:"パーラーやお家",file:"PaaraYAOYA.glb",height:6},
+  {id:"bontakeda",name:"ボン・タケダ",file:"bontakeda_shibata.glb",height:6},
+  {id:"ino",name:"文化洋食ino",file:"ino.glb",height:6},
+  {id:"yasuke",name:"やすけカレー",file:"yasuke.glb",height:6},
+  {id:"kamajo",name:"レストラン蒲城",file:"蒲城.glb",height:6},
+  {id:"kikusui",name:"菊水",file:"Funaguchi.glb",height:6},
+  {id:"ijimino",name:"五十公野公園",file:"Ijimino.glb",height:4.5},
+  {id:"fukiyakoji",name:"蕗谷虹児記念館",file:"hukiyakouzi2.glb",height:6},
+  {id:"suwa",name:"諏訪神社",file:"shibata_suwa_shrine_gate.glb",height:4.5},
+  {id:"rengaya",name:"コーヒーマリーナ煉瓦屋",file:"RengaYA.glb",height:6},
+  {id:"history-library",name:"新発田歴史図書館",file:"RekishiTosyokan.glb",height:6}
+];
+const select=document.getElementById("model");
+const slider=document.getElementById("height");
+const value=document.getElementById("heightValue");
+const code=document.getElementById("code");
+const filename=document.getElementById("filename");
+const copyStatus=document.getElementById("copyStatus");
+models.forEach((m,i)=>{
+  const option=document.createElement("option");
+  option.value=String(i);
+  option.textContent=m.name;
+  select.appendChild(option);
+});
+function update(){
+  const model=models[Number(select.value)];
+  const h=Number(slider.value);
+  const formatted=h.toFixed(1);
+  value.textContent=formatted+" m";
+  code.textContent="targetHeight:"+formatted;
+  filename.textContent="モデルID："+model.id+" ／ ファイル："+model.file;
+  copyStatus.textContent="";
+}
+select.addEventListener("change",()=>{
+  slider.value=models[Number(select.value)].height;
+  update();
+});
+slider.addEventListener("input",update);
+document.getElementById("copy").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(code.textContent);
+    copyStatus.textContent="コピーしました。モデル一覧の該当する targetHeight に貼り付けてください。";
+  }catch(e){
+    copyStatus.textContent="コピーできない場合は、上のコードを選択してコピーしてください。";
   }
-
-  .btn-small {
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.8rem;
-  }
-  .btn-small:hover { background: rgba(255, 255, 255, 0.25); }
-
-  /* メインボード */
-  #game-board {
-    flex: 1;
-    position: relative;
-    display: grid;
-    grid-template-rows: 110px 1fr 165px;
-    grid-template-columns: 110px 1fr 110px;
-    padding: 8px;
-    gap: 4px;
-  }
-
-  /* プレイヤーエリア共通 */
-  .player-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-
-  .player-badge {
-    background: rgba(0, 0, 0, 0.5);
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 0.78rem;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid transparent;
-    white-space: nowrap;
-  }
-  .player-badge.active {
-    border-color: var(--accent-gold);
-    box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
-  }
-  .dealer-mark {
-    background: var(--accent-red);
-    color: #fff;
-    font-size: 0.65rem;
-    padding: 1px 4px;
-    border-radius: 4px;
-    font-weight: bold;
-  }
-
-  /* 各家配置 */
-  #area-top { grid-column: 2; grid-row: 1; }
-  #area-left { grid-column: 1; grid-row: 2; }
-  #area-right { grid-column: 3; grid-row: 2; }
-  #area-bottom { grid-column: 1 / 4; grid-row: 3; justify-content: flex-end; padding-bottom: 6px; }
-
-  /* 中央卓（河・ドラ・山札） */
-  #center-table {
-    grid-column: 2;
-    grid-row: 2;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    display: grid;
-    grid-template-rows: 1fr auto 1fr;
-    grid-template-columns: 1fr auto 1fr;
-    padding: 8px;
-    position: relative;
-  }
-
-  /* 中央情報パネル（山札・ドラ） */
-  #table-info {
-    grid-column: 2;
-    grid-row: 2;
-    background: rgba(0, 0, 0, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    padding: 6px 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    z-index: 2;
-  }
-
-  .dora-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 0.7rem;
-    color: #cbd5e1;
-  }
-  .deck-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 0.75rem;
-  }
-  .deck-count {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--accent-gold);
-  }
-
-  /* 捨て牌（河） */
-  .river {
-    display:
+});
+update();
+</script>
+</body>
+</html>
